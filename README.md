@@ -17,6 +17,7 @@ Read data from Linky smart electricity meters, in fact any meter supporting the 
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice
 - (copilot) Adapter requires node.js >= 22.19.0 now
 <!--
     Placeholder for the next version (at the beginning of the line):
