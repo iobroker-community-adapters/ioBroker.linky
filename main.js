@@ -10,6 +10,7 @@ const utils = require('@iobroker/adapter-core');
 
 const { SerialPort } = require('serialport');
 const { ReadlineParser } = require('@serialport/parser-readline');
+const { registerUsedResource } = require('./lib/usedResources');
 
 const connectionTimeoutMs = 15 * 1000;
 const portRetryDelayMs = 30 * 1000;
@@ -146,6 +147,10 @@ class Linky extends utils.Adapter {
 
             this.port.on('open', () => {
                 this.log.debug('Serial port opened');
+                registerUsedResource(this, 'serialPort', {
+                    port: this.config.serialPort,
+                    baudRate: 1200,
+                }).catch(() => {});
                 this.parsePort();
             });
         } catch (error) {
